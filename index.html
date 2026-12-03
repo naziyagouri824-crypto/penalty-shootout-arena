@@ -1,0 +1,1139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111b">
+<title>Penalty Shootout Arena 2.0</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #07111b;
+  --panel: #101e2b;
+  --panel2: #142636;
+  --green: #b7f34a;
+  --text: #f4f7fa;
+  --muted: #91a4b5;
+  --red: #ff626c;
+  --border: rgba(255,255,255,.09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 50% -20%, #1d4050 0, transparent 48%),
+    var(--bg);
+  font-family: Inter, sans-serif;
+}
+
+button, select, input { font: inherit; }
+
+button { cursor: pointer; }
+
+.app {
+  width: min(1180px, 94%);
+  margin: auto;
+  padding: 25px 0 45px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--green);
+  color: #101b0b;
+  font-size: 25px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 5px 0 0;
+}
+
+.version {
+  color: var(--green);
+  border: 1px solid #567b2c;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.kicker {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.hero h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: .95;
+  margin: 8px 0;
+  text-transform: uppercase;
+}
+
+.hero h2 span { color: var(--green); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.live {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.live::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.score-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 15px;
+  text-align: center;
+}
+
+.score-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.score-card strong {
+  display: block;
+  margin-top: 5px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+}
+
+.score-card.highlight strong { color: var(--green); }
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 17px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.panel-heading h3 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.panel-heading small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.canvas-wrap {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: #164d36;
+  position: relative;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.status {
+  min-height: 43px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--panel2);
+  border-radius: 10px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.controls {
+  display: grid;
+  gap: 15px;
+}
+
+.control-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+select {
+  width: 100%;
+  color: white;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px;
+  outline: none;
+}
+
+select:focus, input:focus { border-color: var(--green); }
+
+.aim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.aim-btn {
+  padding: 11px 4px;
+  color: #dce6ed;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.aim-btn.active {
+  color: #111b0c;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.range-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.range-row strong { color: var(--green); }
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.primary-btn, .secondary-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.primary-btn {
+  color: #101b0b;
+  background: var(--green);
+}
+
+.primary-btn:hover { filter: brightness(1.08); }
+
+.secondary-btn {
+  color: white;
+  background: #263a4b;
+  border: 1px solid var(--border);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.sound-btn {
+  width: 100%;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.stat {
+  padding: 12px 5px;
+  text-align: center;
+  border-radius: 10px;
+  background: var(--panel2);
+}
+
+.stat strong {
+  display: block;
+  font-size: 19px;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.result {
+  display: none;
+  margin-top: 16px;
+  padding: 17px;
+  text-align: center;
+  border: 1px solid #567b2c;
+  border-radius: 13px;
+  background: #192c20;
+}
+
+.result.show { display: block; }
+
+.result h2 {
+  color: var(--green);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 29px;
+  margin: 0 0 7px;
+}
+
+.result p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 5px;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #647b8d;
+  font-size: 10px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 760px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+  .scoreboard { gap: 7px; }
+  .score-card { padding: 12px 5px; }
+  .score-card strong { font-size: 29px; }
+}
+
+@media (max-width: 390px) {
+  .app { width: 96%; }
+  .panel { padding: 12px; }
+  .brand h1 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">⚽</div>
+    <div>
+      <h1>PENALTY ARENA</h1>
+      <p>ULTIMATE FOOTBALL CHALLENGE</p>
+    </div>
+  </div>
+  <span class="version">VERSION 2.0</span>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="kicker">THE BIG MOMENT STARTS NOW</div>
+    <h2>ONE SHOT.<br><span>ONE GLORY.</span></h2>
+    <p>Beat the keeper. Own the arena. Win the shootout.</p>
+  </div>
+  <div class="live">ARENA LIVE</div>
+</section>
+
+<section class="scoreboard">
+  <div class="score-card highlight">
+    <small>YOUR GOALS</small>
+    <strong id="playerScore">0</strong>
+  </div>
+  <div class="score-card">
+    <small>KEEPER SAVES</small>
+    <strong id="keeperScore">0</strong>
+  </div>
+  <div class="score-card">
+    <small>SHOTS LEFT</small>
+    <strong id="shotsLeft">5</strong>
+  </div>
+</section>
+
+<section class="main-grid">
+
+<div>
+  <div class="panel">
+    <div class="panel-heading">
+      <h3>🏟️ THE SHOOTOUT ARENA</h3>
+      <small id="roundLabel">SHOT 1 / 5</small>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="800" height="520"></canvas>
+    </div>
+
+    <div class="status" id="gameStatus">
+      Select your target and take your shot!
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="goalsCount">0</strong>
+        <small>GOALS</small>
+      </div>
+      <div class="stat">
+        <strong id="savesCount">0</strong>
+        <small>SAVES</small>
+      </div>
+      <div class="stat">
+        <strong id="accuracyCount">0%</strong>
+        <small>ACCURACY</small>
+      </div>
+    </div>
+
+    <div class="result" id="resultPanel">
+      <h2 id="resultTitle">YOU WIN!</h2>
+      <p id="resultScore">Final score: 0 - 0</p>
+      <p id="resultDetails">Goals: 0 | Saves: 0 | Accuracy: 0%</p>
+    </div>
+  </div>
+</div>
+
+<aside class="panel controls">
+
+  <div class="panel-heading">
+    <h3>⚙️ GAME SETTINGS</h3>
+    <small>CONFIGURE</small>
+  </div>
+
+  <div class="control-group">
+    <label for="strikerSelect">Your Striker</label>
+    <select id="strikerSelect">
+      <option value="Alex Storm">Alex Storm</option>
+      <option value="Leo Blaze">Leo Blaze</option>
+      <option value="Kai Thunder">Kai Thunder</option>
+      <option value="Rico Flash">Rico Flash</option>
+    </select>
+  </div>
+
+  <div class="control-group">
+    <label for="keeperSelect">Opponent Keeper</label>
+    <select id="keeperSelect">
+      <option value="Max Titan">Max Titan</option>
+      <option value="Shadow Wall">Shadow Wall</option>
+      <option value="Iron Hands">Iron Hands</option>
+      <option value="The Guardian">The Guardian</option>
+    </select>
+  </div>
+
+  <div class="control-group">
+    <label for="difficultySelect">Difficulty Level</label>
+    <select id="difficultySelect">
+      <option value="Rookie">Rookie</option>
+      <option value="Pro" selected>Pro</option>
+      <option value="Legend">Legend</option>
+    </select>
+  </div>
+
+  <div class="control-group">
+    <label>🎯 Select Your Target</label>
+    <div class="aim-grid" id="aimGrid">
+      <button class="aim-btn" data-target="0">↖ TOP LEFT</button>
+      <button class="aim-btn" data-target="1">↑ TOP MID</button>
+      <button class="aim-btn" data-target="2">↗ TOP RIGHT</button>
+      <button class="aim-btn" data-target="3">↙ LOW LEFT</button>
+      <button class="aim-btn" data-target="4">↓ LOW MID</button>
+      <button class="aim-btn" data-target="5">↘ LOW RIGHT</button>
+    </div>
+  </div>
+
+  <div class="control-group">
+    <div class="range-row">
+      <label for="powerSlider">Shot Power</label>
+      <strong id="powerValue">75%</strong>
+    </div>
+    <input id="powerSlider" type="range" min="20" max="100" value="75">
+  </div>
+
+  <div class="control-group">
+    <div class="range-row">
+      <label for="curveSlider">Shot Curve</label>
+      <strong id="curveValue">0</strong>
+    </div>
+    <input id="curveSlider" type="range" min="-50" max="50" value="0">
+  </div>
+
+  <div class="action-row">
+    <button class="primary-btn" id="shootBtn">⚽ SHOOT</button>
+    <button class="secondary-btn" id="restartBtn">↻ RESTART</button>
+  </div>
+
+  <button class="sound-btn" id="soundBtn">🔊 SOUND ON</button>
+
+  <div style="color:var(--muted);font-size:10px;line-height:1.7">
+    <strong style="color:white">HOW TO PLAY</strong><br>
+    1. Select a target area.<br>
+    2. Adjust your shot power and curve.<br>
+    3. Press SHOOT or SPACEBAR.<br>
+    4. Score more goals than the keeper!
+  </div>
+
+</aside>
+</section>
+
+<footer class="footer">
+  PENALTY SHOOTOUT ARENA 2.0 · BUILT FOR FOOTBALL FANS
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+
+  const canvas = $("gameCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const targets = [
+    { label: "TOP LEFT", x: 0.18, y: 0.24 },
+    { label: "TOP MIDDLE", x: 0.50, y: 0.24 },
+    { label: "TOP RIGHT", x: 0.82, y: 0.24 },
+    { label: "LOW LEFT", x: 0.18, y: 0.72 },
+    { label: "LOW MIDDLE", x: 0.50, y: 0.72 },
+    { label: "LOW RIGHT", x: 0.82, y: 0.72 }
+  ];
+
+  const state = {
+    playerScore: 0,
+    keeperScore: 0,
+    goals: 0,
+    saves: 0,
+    attempts: 0,
+    totalShots: 5,
+    selectedTarget: null,
+    power: 75,
+    curve: 0,
+    difficulty: "Pro",
+    shooting: false,
+    gameOver: false,
+    sound: true,
+    ball: { x: 400, y: 455, scale: 1 },
+    keeper: { x: 400, y: 235 },
+    animation: null
+  };
+
+  let audio = null;
+
+  function beep(freq = 440, duration = 0.12) {
+    if (!state.sound) return;
+
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(
+        0.001, audio.currentTime + duration
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start();
+      oscillator.stop(audio.currentTime + duration);
+    } catch (error) {
+      console.warn("Audio unavailable", error);
+    }
+  }
+
+  function roundedRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  function drawPitch() {
+    const w = canvas.width;
+    const h = canvas.height;
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, h);
+    gradient.addColorStop(0, "#267c4d");
+    gradient.addColorStop(1, "#12482f");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, w, h);
+
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i % 2 === 0
+        ? "rgba(255,255,255,.035)"
+        : "rgba(0,0,0,.035)";
+      ctx.fillRect(i * 100, 0, 100, h);
+    }
+
+    ctx.strokeStyle = "rgba(255,255,255,.42)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(45, 25, 710, 455);
+
+    ctx.beginPath();
+    ctx.moveTo(45, 390);
+    ctx.lineTo(755, 390);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(400, 390, 90, Math.PI, 0);
+    ctx.stroke();
+
+    // Goal
+    ctx.fillStyle = "#d9e4e7";
+    ctx.fillRect(145, 25, 510, 12);
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 9;
+    ctx.strokeRect(145, 25, 510, 175);
+
+    ctx.strokeStyle = "rgba(255,255,255,.28)";
+    ctx.lineWidth = 1;
+
+    for (let x = 160; x < 655; x += 25) {
+      ctx.beginPath();
+      ctx.moveTo(x, 30);
+      ctx.lineTo(x, 195);
+      ctx.stroke();
+    }
+
+    for (let y = 45; y < 195; y += 22) {
+      ctx.beginPath();
+      ctx.moveTo(150, y);
+      ctx.lineTo(650, y);
+      ctx.stroke();
+    }
+
+    // Goalkeeper
+    drawKeeper(state.keeper.x, state.keeper.y);
+
+    // Aim marker
+    if (state.selectedTarget !== null) {
+      const target = targets[state.selectedTarget];
+      const tx = 145 + target.x * 510;
+      const ty = 30 + target.y * 165;
+
+      ctx.beginPath();
+      ctx.arc(tx, ty, 21, 0, Math.PI * 2);
+      ctx.strokeStyle = "#b7f34a";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(tx, ty, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#b7f34a";
+      ctx.fill();
+    }
+
+    // Ball
+    drawBall(state.ball.x, state.ball.y, state.ball.scale);
+
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.font = "bold 12px Inter";
+    ctx.textAlign = "center";
+    ctx.fillText("PENALTY SPOT", 400, 495);
+  }
+
+  function drawKeeper(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    ctx.fillStyle = "rgba(0,0,0,.2)";
+    ctx.beginPath();
+    ctx.ellipse(0, 44, 47, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#f4d4b1";
+    ctx.lineWidth = 12;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(-10, 28);
+    ctx.lineTo(-24, 54);
+    ctx.moveTo(10, 28);
+    ctx.lineTo(24, 54);
+    ctx.stroke();
+
+    ctx.fillStyle = "#e5a65b";
+    roundedRect(-24, -5, 48, 43, 10);
+    ctx.fill();
+
+    ctx.fillStyle = "#f1c7a0";
+    ctx.beginPath();
+    ctx.arc(0, -20, 17, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#1b2730";
+    ctx.fillRect(-16, -27, 32, 7);
+
+    ctx.strokeStyle = "#f1c7a0";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(-20, 2);
+    ctx.lineTo(-43, 12);
+    ctx.moveTo(20, 2);
+    ctx.lineTo(43, 12);
+    ctx.stroke();
+
+    ctx.fillStyle = "#b7f34a";
+    ctx.beginPath();
+    ctx.arc(-45, 13, 8, 0, Math.PI * 2);
+    ctx.arc(45, 13, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawBall(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "rgba(0,0,0,.3)";
+    ctx.beginPath();
+    ctx.ellipse(0, 13, 18, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(0, 0, 15, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#17212b";
+    ctx.lineWidth = 2;
+
+    for (let i = 0; i < 5; i++) {
+      const angle = i * Math.PI * 2 / 5;
+      ctx.beginPath();
+      ctx.arc(Math.cos(angle) * 6, Math.sin(angle) * 6, 4, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawPitch();
+  }
+
+  function updateUI() {
+    $("playerScore").textContent = state.playerScore;
+    $("keeperScore").textContent = state.keeperScore;
+    $("shotsLeft").textContent = state.totalShots - state.attempts;
+    $("roundLabel").textContent =
+      `SHOT ${Math.min(state.attempts + 1, 5)} / 5`;
+
+    $("goalsCount").textContent = state.goals;
+    $("savesCount").textContent = state.saves;
+
+    const accuracy = state.attempts
+      ? Math.round(state.goals / state.attempts * 100)
+      : 0;
+
+    $("accuracyCount").textContent = accuracy + "%";
+  }
+
+  function status(message) {
+    $("gameStatus").textContent = message;
+  }
+
+  function selectTarget(index) {
+    if (state.shooting || state.gameOver) return;
+
+    state.selectedTarget = index;
+
+    document.querySelectorAll(".aim-btn").forEach((button, i) => {
+      button.classList.toggle("active", i === index);
+    });
+
+    status("Aiming: " + targets[index].label);
+    beep(520, 0.07);
+    draw();
+  }
+
+  function reactionLevel() {
+    return {
+      Rookie: 0.30,
+      Pro: 0.57,
+      Legend: 0.79
+    }[state.difficulty] ?? 0.57;
+  }
+
+  function keeperSaves(target) {
+    const reaction = reactionLevel();
+    const powerEffect = (state.power / 100) * 0.25;
+    const curveEffect = Math.abs(state.curve) / 50 * 0.06;
+
+    const cornerBonus =
+      target.y < 0.3 && (target.x < 0.25 || target.x > 0.75)
+        ? 0.16 : 0;
+
+    const saveChance = Math.max(
+      0.04,
+      reaction - powerEffect - curveEffect - cornerBonus
+    );
+
+    return Math.random() < saveChance;
+  }
+
+  function animateShot(target, saved) {
+    const startX = 400;
+    const startY = 455;
+
+    const endX = 145 + target.x * 510;
+    const endY = 30 + target.y * 165;
+
+    const duration = 550 + (100 - state.power) * 3;
+    const startTime = performance.now();
+
+    const keeperX = saved
+      ? endX
+      : 400 + (Math.random() - 0.5) * 200;
+
+    const keeperY = saved
+      ? endY + 10
+      : 230 + (Math.random() - 0.5) * 70;
+
+    state.keeper.x = keeperX;
+    state.keeper.y = keeperY;
+
+    function frame(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const curveOffset = Math.sin(progress * Math.PI) *
+        state.curve * 1.3;
+
+      state.ball.x = startX + (endX - startX) * eased + curveOffset;
+      state.ball.y = startY + (endY - startY) * eased;
+      state.ball.scale = 1 - eased * 0.55;
+
+      draw();
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        finishShot(saved);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function shoot() {
+    if (state.shooting || state.gameOver) return;
+
+    if (state.selectedTarget === null) {
+      status("Choose a target before shooting!");
+      beep(180, 0.15);
+      return;
+    }
+
+    state.shooting = true;
+    $("shootBtn").disabled = true;
+    $("shootBtn").textContent = "SHOOTING...";
+
+    status("⚽ The shot is away!");
+
+    const target = targets[state.selectedTarget];
+    const saved = keeperSaves(target);
+
+    beep(240, 0.2);
+    animateShot(target, saved);
+  }
+
+  function finishShot(saved) {
+    state.attempts++;
+
+    if (saved) {
+      state.keeperScore++;
+      state.saves++;
+      status("🧤 SAVED! The goalkeeper stopped your shot!");
+      beep(160, 0.25);
+    } else {
+      state.playerScore++;
+      state.goals++;
+      status("⚽ GOOOAL! What a brilliant finish!");
+      beep(720, 0.25);
+    }
+
+    updateUI();
+
+    window.setTimeout(() => {
+      state.shooting = false;
+
+      if (state.attempts >= state.totalShots) {
+        endGame();
+      } else {
+        nextShot();
+      }
+    }, 1000);
+  }
+
+  function nextShot() {
+    state.selectedTarget = null;
+    state.ball = { x: 400, y: 455, scale: 1 };
+    state.keeper = { x: 400, y: 235 };
+
+    document.querySelectorAll(".aim-btn").forEach(button => {
+      button.classList.remove("active");
+    });
+
+    $("shootBtn").disabled = false;
+    $("shootBtn").textContent = "⚽ SHOOT";
+
+    status("Choose your next target!");
+    updateUI();
+    draw();
+  }
+
+  function endGame() {
+    state.gameOver = true;
+
+    let title = "🤝 IT'S A DRAW!";
+
+    if (state.playerScore > state.keeperScore) {
+      title = "🏆 YOU WIN!";
+    } else if (state.playerScore < state.keeperScore) {
+      title = "🧤 KEEPER WINS!";
+    }
+
+    const accuracy = Math.round(
+      state.goals / state.totalShots * 100
+    );
+
+    $("resultTitle").textContent = title;
+    $("resultScore").textContent =
+      `Final score: ${state.playerScore} - ${state.keeperScore}`;
+
+    $("resultDetails").textContent =
+      `Goals: ${state.goals} | Saves: ${state.saves} | Accuracy: ${accuracy}%`;
+
+    $("resultPanel").classList.add("show");
+    $("shootBtn").textContent = "MATCH FINISHED";
+
+    status("Match completed! Press RESTART to play again.");
+    beep(850, 0.4);
+  }
+
+  function restart() {
+    state.playerScore = 0;
+    state.keeperScore = 0;
+    state.goals = 0;
+    state.saves = 0;
+    state.attempts = 0;
+    state.selectedTarget = null;
+    state.shooting = false;
+    state.gameOver = false;
+
+    state.ball = { x: 400, y: 455, scale: 1 };
+    state.keeper = { x: 400, y: 235 };
+
+    $("resultPanel").classList.remove("show");
+    $("shootBtn").disabled = false;
+    $("shootBtn").textContent = "⚽ SHOOT";
+
+    document.querySelectorAll(".aim-btn").forEach(button => {
+      button.classList.remove("active");
+    });
+
+    updateUI();
+    status("New match! Choose your target and shoot.");
+    draw();
+    beep(500, 0.15);
+  }
+
+  $("aimGrid").addEventListener("click", event => {
+    const button = event.target.closest("[data-target]");
+    if (!button) return;
+
+    selectTarget(Number(button.dataset.target));
+  });
+
+  $("shootBtn").addEventListener("click", shoot);
+  $("restartBtn").addEventListener("click", restart);
+
+  $("powerSlider").addEventListener("input", event => {
+    state.power = Number(event.target.value);
+    $("powerValue").textContent = state.power + "%";
+  });
+
+  $("curveSlider").addEventListener("input", event => {
+    state.curve = Number(event.target.value);
+    $("curveValue").textContent = state.curve;
+  });
+
+  $("difficultySelect").addEventListener("change", event => {
+    state.difficulty = event.target.value;
+  });
+
+  $("soundBtn").addEventListener("click", () => {
+    state.sound = !state.sound;
+
+    $("soundBtn").textContent = state.sound
+      ? "🔊 SOUND ON"
+      : "🔇 SOUND OFF";
+
+    $("soundBtn").setAttribute("aria-pressed", String(state.sound));
+
+    if (state.sound) beep(600, 0.1);
+  });
+
+  $("strikerSelect").addEventListener("change", event => {
+    status(event.target.value + " is ready to shoot!");
+  });
+
+  $("keeperSelect").addEventListener("change", event => {
+    status(event.target.value + " is guarding the goal!");
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.code === "Space") {
+      event.preventDefault();
+      shoot();
+    }
+
+    if (event.key >= "1" && event.key <= "6") {
+      selectTarget(Number(event.key) - 1);
+    }
+  });
+
+  canvas.addEventListener("click", event => {
+    if (state.shooting || state.gameOver) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+
+    if (x < 0.18 || x > 0.82 || y < 0.05 || y > 0.43) return;
+
+    let nearest = 0;
+    let distance = Infinity;
+
+    targets.forEach((target, index) => {
+      const d = Math.hypot(target.x - x, target.y - y);
+
+      if (d < distance) {
+        distance = d;
+        nearest = index;
+      }
+    });
+
+    selectTarget(nearest);
+  });
+
+  updateUI();
+  draw();
+
+  console.log("Penalty Shootout Arena 2.0 loaded successfully!");
+});
+</script>
+</body>
+</html>
