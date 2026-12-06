@@ -1,57 +1,90 @@
 # ⚽ Penalty Shootout Arena 3.0
 
-### 🔥 OWN THE MOMENT. BECOME THE LEGEND.
+### 🔥 Step onto the pitch. Own the moment. Score the goal!
 
-Welcome to **Penalty Shootout Arena 3.0** — an interactive football penalty shootout experience where precision, timing, power and strategy decide your victory!
+**Penalty Shootout Arena 3.0** is an immersive, browser-based 3D-style football penalty shootout game built with HTML, CSS, JavaScript and Three.js.
 
-Step onto the pitch, take your shot, bend the ball around the goalkeeper and experience unexpected last-second saves. 🧤
+Experience the excitement of taking a penalty from a first-person perspective, aim for the goal, bend the ball with curve control, and challenge a goalkeeper who might pull off an unbelievable last-second save! 🧤
 
 ---
 
-## ✨ Features
+## 🌟 Features
 
-- 🎮 **First-Person Inspired View** — Experience the penalty from the striker's perspective.
-- ⚽ **Curved Shots** — Control the ball's curve and create exciting shot trajectories.
-- 🎯 **Shot Prediction Line** — Preview the expected ball path before shooting.
-- 🧤 **Divine Goalkeeper Saves** — Watch out for unpredictable last-moment goalkeeper reactions.
-- 💥 **Dynamic Animations** — Ball movement, stadium effects, particles and screen shake.
-- 🏆 **Multiple Difficulty Levels** — Rookie, Pro and Legend.
-- 👟 **Player & Goalkeeper Selection** — Choose your match setup.
-- 📊 **Live Match Statistics** — Track goals, saves, remaining shots and accuracy.
-- 🔊 **Sound Effects** — Add more excitement to every shot.
-- 🔄 **Replay Mode** — Play again and improve your performance.
+- 🎮 **First-Person Gameplay** – Experience the penalty shootout from the striker's perspective.
+- 🏟️ **3D Stadium Environment** – Explore a football-inspired stadium with a pitch, stands, floodlights and crowd effects.
+- ⚽ **Realistic Ball Movement** – Watch the ball travel towards your selected target.
+- 🎯 **Live Aim System** – Move your mouse to aim at different parts of the goal.
+- 🌀 **Curve Mechanics** – Bend your shots left or right and preview the trajectory before shooting.
+- 🧤 **Goalkeeper AI Simulation** – The goalkeeper reacts to your shot and may attempt a dramatic last-second save.
+- ✨ **Divine Save Moments** – Unexpected goalkeeper moments can change the outcome of a shot.
+- 📈 **Accuracy Tracking** – Track your goals, saves, remaining shots and scoring accuracy.
+- 🎬 **Shot Trajectory Replay** – See the actual path of your shot after each attempt.
+- 💥 **Visual Effects** – Enjoy particles, lighting, camera shake and goal celebrations.
+- 📱 **Mobile-Friendly Controls** – Play using touch controls on supported mobile devices.
+- 🔄 **Replay Mode** – Restart and challenge yourself again.
+
+---
+
+## 🕹️ Controls
+
+| Action | Control |
+|---|---|
+| Aim | Move Mouse |
+| Shoot | Left Click |
+| Shoot | Spacebar |
+| Curve Left | Mouse Wheel Down |
+| Curve Right | Mouse Wheel Up |
+| Curve Adjustment | Left / Right Arrow Keys |
+| Mobile Aim | Drag on Screen |
+| Mobile Shoot | Tap Screen |
+
+---
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Game structure |
-| CSS3 | Styling and animations |
-| JavaScript | Game logic and interactions |
-| Canvas API | Game graphics and rendering |
+- **HTML5** – Game structure
+- **CSS3** – Interface, layout and visual styling
+- **JavaScript (ES Modules)** – Game logic and interactions
+- **Three.js** – 3D graphics and scene rendering
+- **WebGL** – Browser-based 3D rendering
 
-## 🎮 How to Play
+---
 
-1. Select your striker and goalkeeper.
-2. Choose your difficulty level.
-3. Select your target.
-4. Adjust shot power.
-5. Experiment with the curve slider.
-6. Follow the trajectory preview.
-7. Hit **SHOOT** and try to score!
+## 🚀 How to Play
 
-## 🚀 Live Demo
+1. Open the game in a supported modern web browser.
+2. Move your mouse to aim at the goal.
+3. Use the mouse wheel to add a left or right curve.
+4. Observe the predicted ball trajectory.
+5. Click or press Spacebar to shoot.
+6. Watch out for the goalkeeper's unexpected saves!
+7. Complete all five shots and check your final score.
 
-Play the game here:
+---
 
-**[⚽ Play Penalty Shootout Arena](https://naziyagouri824-crypto.github.io/penalty-shootout-arena/)**
+## 💻 Run Locally
 
-## 📸 Game Highlights
+1. Clone this repository:
 
-- First-person inspired football experience.
-- Interactive aiming and shot controls.
-- Dynamic ball trajectory and curve mechanics.
-- Unpredictable goalkeeper reactions.
+   ```bash
+   git clone https://github.com/naziyagouri824-crypto/penalty-shootout-arena.git
+   ```
+
+2. Open the project folder.
+3. Run `index.html` using VS Code Live Server or another local web server.
+4. Enjoy the game!
+
+**Note:** An internet connection is required to load the Three.js CDN module and external Google Fonts.
+
+---
+
+## 🎯 Game Objective
+
+Score as many goals as possible in five penalty attempts while trying to outsmart the goalkeeper.
+
+Can you score five out of five? 🏆
+
+---
 
 ## 👩‍💻 Developer
 
@@ -59,10 +92,23 @@ Play the game here:
 
 BCA Student | Aspiring Web Developer
 
-🔗 [GitHub Profile](https://github.com/naziyagouri824-crypto)
+🔗 **GitHub:** [naziyagouri824-crypto](https://github.com/naziyagouri824-crypto)
 
 ---
 
-### 💙 Built with passion for football, creativity and coding.
+## 💡 Project Purpose
 
-*Every shot tells a story. Make yours count!* ⚽🏆
+This project was created as a practical learning experience to explore:
+
+- Frontend web development
+- JavaScript game logic
+- 3D graphics using Three.js
+- Interactive user experiences
+- Animation and visual effects
+- Creative problem-solving
+
+---
+
+### ❤️ Built with creativity and a love for football.
+
+**ARENA 3.0 — OWN THE MOMENT. ⚽🔥**
